@@ -1,0 +1,16 @@
+{
+  "name": "Catppuccin Macchiato",
+  "author": "Catppuccin",
+  "colors": {
+    "background": "#24273A",
+    "surface": "#1E2030",
+    "surfaceAlt": "#363A4F",
+    "text": "#CAD3F5",
+    "muted": "#A5ADCB",
+    "accent": "#C6A0F6",
+    "focus": "#F5BDE6",
+    "success": "#A6DA95",
+    "warning": "#EED49F",
+    "error": "#ED8796"
+  }
+}
