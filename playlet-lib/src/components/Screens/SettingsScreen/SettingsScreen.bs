@@ -221,7 +221,7 @@ function OnFocusChange() as void
     ScrollTo(m.viewport, m.container, m.currentNavigtionNode.getParent(), m.scrollAnimation, m.scrollAnimationInterpolator)
 end function
 
-function ApplyThemeToCategory(node as object)
+function ApplyThemeToCategory(node as object) as void
     if m.theme = invalid or not IsAssociativeArray(m.theme.activeTheme)
         return
     end if
