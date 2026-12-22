@@ -37,6 +37,7 @@ function ApplyTheme()
     end if
 
     colors = theme.colors
+    scene.backgroundColor = RokuColorValue(colors.background)
     palette = scene.palette
     if palette = invalid
         palette = CreateObject("roSGNode", "RSGPalette")
@@ -92,4 +93,8 @@ end function
 
 function RokuColor(hexColor as string) as string
     return hexColor + "FF"
+end function
+
+function RokuColorValue(hexColor as string) as integer
+    return Val("&h" + Mid(hexColor, 2) + "FF")
 end function
