@@ -80,7 +80,7 @@ function OnPreferenceChange()
     m.top.value = m.preferences[m.key]
 end function
 
-function OnValueChange()
+function OnValueChange() as void
     if m.updating or m.preferences = invalid or m.key = invalid
         return
     end if
@@ -97,7 +97,7 @@ function OnValueChange()
     m.preferences[m.key] = m.top.value
 end function
 
-function OnCheckedItemChange()
+function OnCheckedItemChange() as void
     if m.updating
         return
     end if
@@ -108,7 +108,7 @@ function OnCheckedItemChange()
     end if
 end function
 
-function OnFocusChange()
+function OnFocusChange() as void
     if not m.top.focus
         return
     end if
