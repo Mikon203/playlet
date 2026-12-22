@@ -2,6 +2,7 @@
     <interface>
         <field id="navBar" type="node" bind="/NavBar" />
         <field id="preferences" type="node" bind="/Preferences" />
+        <field id="theme" type="node" bind="/ThemeService" />
     </interface>
     <children>
         <Group id="container">
