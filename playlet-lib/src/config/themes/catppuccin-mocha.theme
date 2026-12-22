@@ -1,0 +1,16 @@
+{
+  "name": "Catppuccin Mocha",
+  "author": "Catppuccin",
+  "colors": {
+    "background": "#1E1E2E",
+    "surface": "#181825",
+    "surfaceAlt": "#313244",
+    "text": "#CDD6F4",
+    "muted": "#A6ADC8",
+    "accent": "#CBA6F7",
+    "focus": "#F5C2E7",
+    "success": "#A6E3A1",
+    "warning": "#F9E2AF",
+    "error": "#F38BA8"
+  }
+}
