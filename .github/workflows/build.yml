@@ -22,21 +22,21 @@ jobs:
           node-version: 22.x
           cache: "npm"
 
-      - name: Install squashfs-tools
-        run: sudo apt-get update && sudo apt-get install -y squashfs-tools
-
       - name: Install dependencies
         run: npm ci
 
       - name: Build
-        run: npm run build:prod
+        # Skips the squashfs and signing steps, which need a real Roku
+        run: |
+          npm run prebuild
+          npm run build:web
+          (cd playlet-lib && npm run prebuild && npm run build:prod --ignore-scripts && npm run postbuild)
+          (cd playlet-app && npm run prebuild && npm run build:prod --ignore-scripts)
+          cp dist/playlet-app.zip release/playlet.zip
 
       - name: Upload build
         uses: actions/upload-artifact@v4
         with:
           name: playlet
-          path: |
-            release/*.zip
-            release/*.pkg
-            dist/*.zip
+          path: release/playlet.zip
           if-no-files-found: error
