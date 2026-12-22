@@ -68,7 +68,7 @@ Can't install from the store? See [How to install Playlet as a sideloaded/dev ap
 
 ## Development
 
-For everything related to Playlet app development, please see the [documentation](./docs/README.md)
+For everything related to Playlet app development, please see the [documentation](./docs/README.md). See [THEMES.md](./THEMES.md) for adding custom color themes.
 
 ## Analytics and telemetry
 
