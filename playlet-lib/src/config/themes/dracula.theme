@@ -1,0 +1,16 @@
+{
+  "name": "Dracula",
+  "author": "Dracula",
+  "colors": {
+    "background": "#282A36",
+    "surface": "#21222C",
+    "surfaceAlt": "#343746",
+    "text": "#F8F8F2",
+    "muted": "#BFBFBF",
+    "accent": "#BD93F9",
+    "focus": "#FF79C6",
+    "success": "#50FA7B",
+    "warning": "#F1FA8C",
+    "error": "#FF5555"
+  }
+}
