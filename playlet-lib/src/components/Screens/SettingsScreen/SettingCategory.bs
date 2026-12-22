@@ -9,6 +9,7 @@ function Init()
     m.container = m.top.findNode("Container")
     m.background = m.top.findNode("Background")
     m.backgroundFocused = m.top.findNode("BackgroundFocused")
+    OnThemeColorsChange()
 
     m.top.observeField("focusedChild", FuncName(OnFocusedChildChange))
     Resize()
@@ -55,5 +56,14 @@ function OnFocusedChildChange()
         m.backgroundFocused.visible = false
         m.displayTextLabel.color = m.top.textColor
         m.descriptionLabel.color = m.top.textColor2
+    end if
+end function
+
+function OnThemeColorsChange()
+    if m.background <> invalid
+        m.background.blendColor = m.top.backgroundColor
+    end if
+    if m.backgroundFocused <> invalid
+        m.backgroundFocused.blendColor = m.top.focusedBackgroundColor
     end if
 end function
