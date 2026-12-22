@@ -31,6 +31,19 @@ function LoadThemeOptions()
             continue for
         end if
 
+        requiredColors = ["background", "surface", "surfaceAlt", "text", "muted", "accent", "focus"]
+        isValid = true
+        for each colorName in requiredColors
+            color = theme.colors[colorName]
+            if not IsString(color) or Len(color) <> 7 or Left(color, 1) <> "#"
+                isValid = false
+                exit for
+            end if
+        end for
+        if not isValid
+            continue for
+        end if
+
         m.options.Push({
             displayText: theme.name
             value: themeId
