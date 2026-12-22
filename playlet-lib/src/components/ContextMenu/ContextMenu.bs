@@ -181,7 +181,7 @@ function Close()
     m.top.appController@.PopScreen()
 end function
 
-function ApplyActiveTheme()
+function ApplyActiveTheme() as void
     scene = m.top.getScene()
     if scene = invalid
         return
