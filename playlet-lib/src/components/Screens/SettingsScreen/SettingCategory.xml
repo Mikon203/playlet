@@ -7,6 +7,8 @@
         <field id="contentHeight" type="float" />
         <field id="displayText" type="string" alias="DisplayTextLabel.text" onChange="Resize" />
         <field id="description" type="string" alias="DescriptionLabel.text" onChange="Resize" />
+        <field id="backgroundColor" type="Color" value="0x242424ff" onChange="OnThemeColorsChange" />
+        <field id="focusedBackgroundColor" type="Color" value="0xffffffff" onChange="OnThemeColorsChange" />
         <field id="textColor" type="Color" value="0xddddddff" />
         <field id="textColor2" type="Color" value="0xb4b4b4ff" />
         <field id="focusedTextColor" type="Color" value="0x262626ff" />
