@@ -1,0 +1,16 @@
+{
+  "name": "Rosé Pine",
+  "author": "Rosé Pine",
+  "colors": {
+    "background": "#191724",
+    "surface": "#1F1D2E",
+    "surfaceAlt": "#26233A",
+    "text": "#E0DEF4",
+    "muted": "#908CAA",
+    "accent": "#C4A7E7",
+    "focus": "#EBBCBA",
+    "success": "#31748F",
+    "warning": "#F6C177",
+    "error": "#EB6F92"
+  }
+}
