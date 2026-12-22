@@ -1,0 +1,16 @@
+{
+  "name": "OLED Black",
+  "author": "Playlet",
+  "colors": {
+    "background": "#000000",
+    "surface": "#000000",
+    "surfaceAlt": "#171717",
+    "text": "#F5F5F5",
+    "muted": "#A0A0A0",
+    "accent": "#FFFFFF",
+    "focus": "#00A8FF",
+    "success": "#55CC88",
+    "warning": "#FFCC66",
+    "error": "#FF6677"
+  }
+}
