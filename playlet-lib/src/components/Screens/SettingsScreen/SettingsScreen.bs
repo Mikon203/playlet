@@ -77,6 +77,7 @@ function CreateCategoryNode(item as object, container as object, startX as integ
     node.translation = [startX, startY]
     node.displayText = Tr(item.displayText)
     node.description = Tr(item.description)
+    ApplyThemeToCategory(node)
     return {
         node: node
         rect: node.boundingRect()
@@ -218,4 +219,22 @@ function OnFocusChange() as void
 
     NodeSetFocus(m.currentNavigtionNode, true)
     ScrollTo(m.viewport, m.container, m.currentNavigtionNode.getParent(), m.scrollAnimation, m.scrollAnimationInterpolator)
+end function
+
+function ApplyThemeToCategory(node as object)
+    if m.theme = invalid or not IsAssociativeArray(m.theme.activeTheme)
+        return
+    end if
+
+    colors = m.theme.activeTheme.colors
+    node.backgroundColor = ColorFromHex(colors.surface)
+    node.focusedBackgroundColor = ColorFromHex(colors.accent)
+    node.textColor = ColorFromHex(colors.text)
+    node.textColor2 = ColorFromHex(colors.muted)
+    node.focusedTextColor = ColorFromHex(colors.surface)
+    node.focusedTextColor2 = ColorFromHex(colors.surface)
+end function
+
+function ColorFromHex(hexColor as string) as integer
+    return Val("&h" + Mid(hexColor, 2) + "FF")
 end function
