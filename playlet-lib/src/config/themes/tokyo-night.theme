@@ -1,0 +1,16 @@
+{
+  "name": "Tokyo Night",
+  "author": "Tokyo Night",
+  "colors": {
+    "background": "#1A1B26",
+    "surface": "#16161E",
+    "surfaceAlt": "#292E42",
+    "text": "#C0CAF5",
+    "muted": "#A9B1D6",
+    "accent": "#7AA2F7",
+    "focus": "#BB9AF7",
+    "success": "#9ECE6A",
+    "warning": "#E0AF68",
+    "error": "#F7768E"
+  }
+}
