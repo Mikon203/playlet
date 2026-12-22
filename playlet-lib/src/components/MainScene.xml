@@ -67,6 +67,7 @@
             <ApplicationInfo id="ApplicationInfo"
                 jobQueue="bind:/JobQueue" />
             <Preferences id="Preferences" />
+            <ThemeService id="ThemeService" preferences="bind:../Preferences" />
             <BookmarksService id="BookmarksService" />
             <SearchHistory id="SearchHistory"
                 preferences="bind:../Preferences" />
