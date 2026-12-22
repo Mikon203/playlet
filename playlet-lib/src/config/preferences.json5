@@ -1,5 +1,21 @@
 [
   {
+    displayText: "Appearance",
+    key: "appearance",
+    description: "Customize the Playlet interface",
+    children: [
+      {
+        displayText: "Theme",
+        key: "appearance.theme",
+        description: "Choose a bundled color theme. Add .theme files to config/themes before building.",
+        type: "string",
+        defaultValue: "catppuccin-mocha",
+        visibility: "tv",
+        rokuComponent: "ThemeControl",
+      },
+    ],
+  },
+  {
     displayText: "Playback",
     key: "playback",
     description: "Playback preferences",
