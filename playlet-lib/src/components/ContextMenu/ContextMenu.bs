@@ -85,6 +85,7 @@ import "pkg:/source/utils/Types.bs"
 function Init()
     m.optionsList = m.top.findNode("optionsList")
     m.showAnimation = m.top.findNode("showAnimation")
+    ApplyActiveTheme()
 end function
 
 function Show(_unused as dynamic)
@@ -178,4 +179,25 @@ end function
 
 function Close()
     m.top.appController@.PopScreen()
+end function
+
+function ApplyActiveTheme()
+    scene = m.top.getScene()
+    if scene = invalid
+        return
+    end if
+
+    themeService = scene.findNode("ThemeService")
+    if themeService = invalid or not IsAssociativeArray(themeService.activeTheme)
+        return
+    end if
+
+    colors = themeService.activeTheme.colors
+    m.top.findNode("container").color = ColorFromHex(colors.surface)
+    m.top.findNode("titleLabel").color = ColorFromHex(colors.text)
+    m.top.findNode("subtitleLabel").color = ColorFromHex(colors.muted)
+end function
+
+function ColorFromHex(hexColor as string) as integer
+    return Val("&h" + Mid(hexColor, 2) + "FF")
 end function
