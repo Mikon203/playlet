@@ -1,0 +1,90 @@
+import "pkg:/source/utils/StringUtils.bs"
+
+function OnNodeReady()
+    if m.top.preferences = invalid
+        return
+    end if
+
+    m.top.preferences.observeFieldScoped("appearance.theme", FuncName(OnThemePreferenceChanged))
+    ApplyTheme()
+end function
+
+function OnThemePreferenceChanged()
+    ApplyTheme()
+end function
+
+function ApplyTheme()
+    themeId = m.top.preferences["appearance.theme"]
+    theme = LoadTheme(themeId)
+
+    if theme = invalid
+        theme = LoadTheme("catppuccin-mocha")
+    end if
+    if theme = invalid
+        return
+    end if
+
+    m.top.activeTheme = theme
+
+    scene = m.top.getScene()
+    if scene = invalid
+        return
+    end if
+
+    colors = theme.colors
+    palette = scene.palette
+    if palette = invalid
+        palette = CreateObject("roSGNode", "RSGPalette")
+    end if
+
+    palette.colors = {
+        DialogBackgroundColor: RokuColor(colors.surface)
+        DialogFocusColor: RokuColor(colors.focus)
+        DialogFocusItemColor: RokuColor(colors.surfaceAlt)
+        DialogSecondaryTextColor: RokuColor(colors.muted)
+        DialogSecondaryItemColor: RokuColor(colors.accent)
+        DialogTextColor: RokuColor(colors.text)
+    }
+    scene.palette = palette
+end function
+
+function LoadTheme(themeId as dynamic) as object
+    if not IsString(themeId) or themeId = ""
+        return invalid
+    end if
+
+    ' Theme IDs are filenames, not arbitrary paths.
+    if Instr(1, themeId, "/") > 0 or Instr(1, themeId, "\\") > 0 or Instr(1, themeId, "..") > 0
+        return invalid
+    end if
+
+    path = "libpkg:/config/themes/" + themeId + ".theme"
+    contents = ReadAsciiFile(path)
+    if contents = ""
+        return invalid
+    end if
+
+    theme = StringUtils.ParseJsonSafe(contents)
+    if not IsAssociativeArray(theme) or not IsAssociativeArray(theme.colors)
+        return invalid
+    end if
+
+    requiredColors = ["background", "surface", "surfaceAlt", "text", "muted", "accent", "focus"]
+    for each colorName in requiredColors
+        color = theme.colors[colorName]
+        if not IsString(color) or Len(color) <> 7 or Left(color, 1) <> "#"
+            return invalid
+        end if
+    end for
+
+    if not IsString(theme.name) or theme.name = ""
+        return invalid
+    end if
+
+    theme.id = themeId
+    return theme
+end function
+
+function RokuColor(hexColor as string) as string
+    return hexColor + "FF"
+end function
