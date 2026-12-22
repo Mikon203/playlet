@@ -1,0 +1,16 @@
+{
+  "name": "Catppuccin Latte",
+  "author": "Catppuccin",
+  "colors": {
+    "background": "#EFF1F5",
+    "surface": "#E6E9EF",
+    "surfaceAlt": "#DCE0E8",
+    "text": "#4C4F69",
+    "muted": "#6C6F85",
+    "accent": "#8839EF",
+    "focus": "#EA76CB",
+    "success": "#40A02B",
+    "warning": "#DF8E1D",
+    "error": "#D20F39"
+  }
+}
