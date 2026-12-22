@@ -1,0 +1,102 @@
+import "pkg:/source/utils/FocusManagement.bs"
+import "pkg:/source/utils/StringUtils.bs"
+
+function Init()
+    m.top.focusable = true
+    m.themeList = m.top.findNode("ThemeList")
+    m.themeListContent = m.top.findNode("ThemeListContent")
+    m.top.itemSpacings = [8]
+    m.themeList.observeField("checkedItem", FuncName(OnCheckedItemChange))
+    LoadThemeOptions()
+end function
+
+function LoadThemeOptions()
+    m.options = []
+    files = MatchFiles("libpkg:/config/themes", "*.theme")
+
+    for each filename in files
+        if Len(filename) <= 6
+            continue for
+        end if
+
+        themeId = Left(filename, Len(filename) - 6)
+        contents = ReadAsciiFile("libpkg:/config/themes/" + filename)
+        theme = StringUtils.ParseJsonSafe(contents)
+
+        if not IsAssociativeArray(theme) or not IsAssociativeArray(theme.colors)
+            continue for
+        end if
+        if not IsString(theme.name) or theme.name = ""
+            continue for
+        end if
+
+        m.options.Push({
+            displayText: theme.name
+            value: themeId
+        })
+    end for
+
+    if m.options.Count() = 0
+        m.options.Push({ displayText: "Catppuccin Mocha", value: "catppuccin-mocha" })
+    end if
+
+    m.themeListContent.removeChildrenIndex(m.themeListContent.getChildCount(), 0)
+    for each option in m.options
+        item = CreateObject("roSGNode", "ContentNode")
+        item.title = option.displayText
+        m.themeListContent.appendChild(item)
+    end for
+end function
+
+function BindPreference(preferences as object, key as string)
+    if m.preferences <> invalid and m.key <> invalid
+        m.preferences.unobserveFieldScoped(m.key)
+    end if
+
+    m.preferences = preferences
+    m.key = key
+
+    if preferences <> invalid and key <> invalid
+        preferences.observeFieldScoped(key, FuncName(OnPreferenceChange))
+        OnPreferenceChange()
+    end if
+end function
+
+function OnPreferenceChange()
+    m.top.value = m.preferences[m.key]
+end function
+
+function OnValueChange()
+    if m.updating or m.preferences = invalid or m.key = invalid
+        return
+    end if
+
+    for i = 0 to m.options.Count() - 1
+        if m.options[i].value = m.top.value
+            m.updating = true
+            m.themeList.checkedItem = i
+            m.updating = false
+            exit for
+        end if
+    end for
+
+    m.preferences[m.key] = m.top.value
+end function
+
+function OnCheckedItemChange()
+    if m.updating
+        return
+    end if
+
+    index = m.themeList.checkedItem
+    if index >= 0 and index < m.options.Count()
+        m.top.value = m.options[index].value
+    end if
+end function
+
+function OnFocusChange()
+    if not m.top.focus
+        return
+    end if
+    NodeSetFocus(m.themeList, true)
+end function
