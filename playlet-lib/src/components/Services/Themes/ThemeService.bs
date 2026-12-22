@@ -1,7 +1,10 @@
 import "pkg:/source/utils/StringUtils.bs"
 import "pkg:/source/utils/Types.bs"
 
-function OnNodeReady()
+function Init() as void
+end function
+
+function OnNodeReady() as void
     if m.top.preferences = invalid
         return
     end if
@@ -10,11 +13,11 @@ function OnNodeReady()
     ApplyTheme()
 end function
 
-function OnThemePreferenceChanged()
+function OnThemePreferenceChanged() as void
     ApplyTheme()
 end function
 
-function ApplyTheme()
+function ApplyTheme() as void
     themeId = m.top.preferences["appearance.theme"]
     theme = LoadTheme(themeId)
 
