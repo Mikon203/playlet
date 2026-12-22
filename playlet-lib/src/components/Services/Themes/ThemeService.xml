@@ -1,0 +1,7 @@
+<component name="ThemeService" extends="Node" includes="AutoBind">
+    <interface>
+        <field id="preferences" type="node" />
+        <field id="activeTheme" type="assocarray" />
+        <function name="ApplyTheme" />
+    </interface>
+</component>
