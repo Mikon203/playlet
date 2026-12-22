@@ -19,7 +19,11 @@ function ApplyTheme()
     theme = LoadTheme(themeId)
 
     if theme = invalid
-        theme = LoadTheme("catppuccin-mocha")
+        themeId = "catppuccin-mocha"
+        theme = LoadTheme(themeId)
+        if theme <> invalid and m.top.preferences["appearance.theme"] <> themeId
+            m.top.preferences["appearance.theme"] = themeId
+        end if
     end if
     if theme = invalid
         return
