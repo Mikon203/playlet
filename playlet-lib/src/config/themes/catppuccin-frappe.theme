@@ -1,0 +1,16 @@
+{
+  "name": "Catppuccin Frappé",
+  "author": "Catppuccin",
+  "colors": {
+    "background": "#303446",
+    "surface": "#292C3C",
+    "surfaceAlt": "#414559",
+    "text": "#C6D0F5",
+    "muted": "#A5ADCE",
+    "accent": "#CA9EE6",
+    "focus": "#F4B8E4",
+    "success": "#A6D189",
+    "warning": "#E5C890",
+    "error": "#E78284"
+  }
+}
