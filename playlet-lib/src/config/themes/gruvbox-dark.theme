@@ -1,0 +1,16 @@
+{
+  "name": "Gruvbox Dark",
+  "author": "Gruvbox",
+  "colors": {
+    "background": "#282828",
+    "surface": "#1D2021",
+    "surfaceAlt": "#3C3836",
+    "text": "#EBDBB2",
+    "muted": "#BDAE93",
+    "accent": "#D79921",
+    "focus": "#FE8019",
+    "success": "#B8BB26",
+    "warning": "#FABD2F",
+    "error": "#FB4934"
+  }
+}
