@@ -60,7 +60,15 @@ function OnNodeReady()
         end if
 
         categoryRect = category.rect
-        controlsRect = controls.rect
+        controlsRect = {
+            x: startX + controlsX
+            y: startY
+            width: 0
+            height: 0
+        }
+        if controls <> invalid
+            controlsRect = controls.rect
+        end if
 
         maxHeight = categoryRect.height > controlsRect.height ? categoryRect.height : controlsRect.height
         startY += maxHeight + categorySpacing
@@ -98,11 +106,11 @@ function CreateControls(item as object, container as object, startX as integer, 
         if child.visibility = "web" or child.visibility = "off"
             continue for
         end if
-        control = CreateControl(child, container, startX, startY)
+        control = CreateControl(child, container, x, y)
         if control <> invalid
             nodes.push(control.node)
             controlRect = control.rect
-            startY += controlRect.height + controlSpacing
+            y += controlRect.height + controlSpacing
             if controlRect.width > width
                 width = controlRect.width
             end if
